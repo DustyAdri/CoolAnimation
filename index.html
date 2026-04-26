@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="aboutus.css">
+    <title>Packet</title>
+    
+    <style>
+        @font-face {
+            font-family: 'TheSeasons';
+            src: url(Fonts/The\ Seasons\ Regular.ttf) format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'GlacialIndifference';
+            src: url(Fonts/GlacialIndifference-Regular.otf) format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'TheSeasons';
+            src: url(Fonts/The\ Seasons\ Bold.ttf) format('truetype');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'TheSeasons';
+            src: url(Fonts/The\ Seasons\ Italic.ttf) format('truetype');
+            font-weight: normal;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        :root {
+            --primary-color: #063831;
+            --accent-color: #c3d8b4;
+        }
+
+        /* Hide scrollbars but keep scrolling */
+        * {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        *::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Keep title centered on screen, about section naturally below fold */
+        .hero-section {
+            min-height: 100vh;
+        }
+
+        /* Single shared nav — fixed on top of everything */
+        .shared-header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            z-index: 1002;
+            padding: 40px 80px;
+            pointer-events: none;
+            background-color: #0d1408;
+            width: 100%;
+            transition: background-color 0.6s ease, border-color 0.6s ease;
+            border-bottom: 1px solid #f1f7f900;
+        }
+
+        .shared-header.nav-light-bg {
+            background-color: var(--accent-color);
+            border-bottom: 1px solid #06383100;
+        }
+
+        .shared-header.scrolling {
+            border-bottom-color: #f1f7f933;
+        }
+
+        .shared-header.nav-light-bg.scrolling {
+            border-bottom-color: #06383133;
+        }
+
+        .nav-buttons {
+            pointer-events: auto;
+        }
+
+        .nav-btn:nth-child(1):hover ~ .moving-underline,
+        .nav-btn:nth-child(2):hover ~ .moving-underline,
+        .nav-btn:nth-child(3):hover ~ .moving-underline {
+            left: unset;
+            width: unset;
+        }
+
+        .nav-btn {
+            color: #f1f7f9;
+            transition: text-shadow 0.6s ease, transform 0.3s ease, color 0.6s ease !important;
+        }
+
+        .moving-underline {
+            background-color: #f1f7f9;
+            transition: left 0.7s ease-in-out, width 0.6s ease-in-out, background-color 0.6s ease !important;
+        }
+
+        .nav-light .nav-btn {
+            color: var(--primary-color);
+        }
+
+        .nav-light .nav-btn:hover {
+            color: var(--primary-color) !important;
+            text-shadow: 0 0 8px #06383180,
+                         0 0 12px #0638314d !important;
+        }
+
+        .nav-light .moving-underline {
+            background-color: var(--primary-color);
+        }
+        
+        /* Light page overlay */
+        .light-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent-color);
+            z-index: 1001;
+            visibility: hidden;
+            clip-path: circle(0px at 0px 0px);
+            overflow-y: auto;
+        }
+
+        .light-page-content {
+            padding-top: 120px;
+        }
+
+        .light-page .light-page-hero {
+            display: flex;
+            padding: 0 2rem 2rem 2rem;
+            position: relative;
+            font-family: 'TheSeasons', serif;
+            color: var(--primary-color);
+        }
+
+        .light-page .separator-line {
+            margin: 1rem;
+            border-top: 1px solid var(--primary-color);
+            width: 100%;
+            padding-bottom: 1rem;
+        }
+
+        .light-page .content-left {
+            flex: 1;
+            padding-right: 2rem;
+            padding-top: 2rem;
+        }
+
+        .light-page .content-left h2 {
+            font-size: 6rem;
+            line-height: 0.7;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            user-select: none;
+            color: var(--primary-color);
+            font-family: 'TheSeasons', serif;
+        }
+
+        .hero-heading {
+            font-size: 6rem;
+            line-height: 0.7;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            user-select: none;
+            color: var(--primary-color);
+            font-family: 'TheSeasons', serif;
+        }
+
+        .light-page .content-left h2 em {
+            font-style: italic;
+        }
+
+        .light-page .description-bar {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+
+        .light-page .description-bar p {
+            font-size: 1.2rem;
+            line-height: 1.4;
+            max-width: 60%;
+            color: var(--primary-color);
+            font-family: 'GlacialIndifference', sans-serif;
+        }
+
+        .light-page .content-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding-top: 2rem;
+        }
+
+        .light-page .content-right img {
+            max-width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        /* Lessons content */
+        .lessons-content {
+            padding: 0 4rem 6rem 4rem;
+            color: var(--primary-color);
+            font-family: 'GlacialIndifference', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .lesson-section {
+            margin-bottom: 5rem;
+        }
+
+        .lesson-section-number {
+            font-family: 'TheSeasons', serif;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-section-title {
+            font-family: 'TheSeasons', serif;
+            font-size: 2.8rem;
+            font-weight: 400;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .lesson-divider {
+            border: none;
+            border-top: 1px solid var(--primary-color);
+            opacity: 0.3;
+            margin-bottom: 2.5rem;
+        }
+
+        .lesson-body {
+            font-size: 1rem;
+            line-height: 1.8;
+            opacity: 0.85;
+            margin-bottom: 2rem;
+        }
+
+        .lesson-subsection-title {
+            font-family: 'TheSeasons', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Cards for types */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background-color: #06383112;
+            border: 1px solid #06383126;
+            padding: 2rem 1.5rem;
+            position: relative;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px #06383126;
+            background-color: #06383120;
+        }
+
+        .card-icon {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        .card-title {
+            font-family: 'TheSeasons', serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        .card-body {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.75;
+        }
+
+        /* Bullet list */
+        .lesson-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .lesson-list li {
+            padding: 0.75rem 0 0.75rem 1.5rem;
+            border-bottom: 1px solid #0638311a;
+            position: relative;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+        .lesson-list li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            opacity: 0.4;
+        }
+
+        /* Media types grid */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .media-card {
+            border: 1px solid #06383133;
+            padding: 2rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .media-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px #06383126;
+        }
+
+        .media-card:hover .media-card-img {
+            transform: scale(1.04);
+        }
+
+        .media-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background-color: var(--primary-color);
+            opacity: 0.4;
+        }
+
+        .media-card-title {
+            font-family: 'TheSeasons', serif;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+        }
+
+        .media-card-body {
+            font-size: 0.85rem;
+            line-height: 1.7;
+            opacity: 0.7;
+        }
+
+        /* Two-column layout for host/server/client */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .lesson-section-image {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 2rem 0;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .lesson-section-image:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 12px 30px #06383126;
+        }
+
+        .media-card-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 1.25rem;
+            transition: transform 0.4s ease;
+        }
+
+        .highlight-box {
+            background-color: #0638310d;
+            border-left: 3px solid #06383166;
+            padding: 1.5rem 2rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* -- Quiz Modal -- */
+        .quiz-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 20, 8, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .quiz-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .quiz-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -48%) scale(0.96);
+            width: min(760px, 92vw);
+            max-height: 82vh;
+            background: #ffffff;
+            border-radius: 18px;
+            z-index: 2001;
+            overflow-y: auto;
+            padding: 2.5rem 2.5rem 2rem;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .quiz-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .quiz-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .quiz-modal-title {
+            font-family: 'TheSeasons', serif;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .quiz-close-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: #666;
+            cursor: pointer;
+            line-height: 1;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .quiz-close-btn:hover {
+            background: #f0f0f0;
+            color: #222;
+        }
+
+        .quiz-question-block {
+            background-color: #d6e8c4;
+            border-radius: 14px;
+            padding: 1.4rem 1.75rem;
+            margin-bottom: 1.25rem;
+            user-select: none;
+        }
+
+        .quiz-q-label {
+            font-family: 'GlacialIndifference', sans-serif;
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            margin-bottom: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .quiz-q-label strong {
+            font-weight: bold;
+        }
+
+        .quiz-choices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.35rem 2rem;
+        }
+
+        .quiz-choice {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-family: 'GlacialIndifference', sans-serif;
+            font-size: 0.88rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 0.25rem 0;
+            user-select: none;
+        }
+
+        .quiz-choice input[type="radio"] {
+            accent-color: var(--primary-color);
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .quiz-submit-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1.75rem;
+        }
+
+        .quiz-submit-btn {
+            font-family: 'TheSeasons', serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            background-color: var(--primary-color);
+            color: #f1f7f9;
+            border: none;
+            padding: 0.85rem 2.5rem;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .quiz-submit-btn:hover {
+            background-color: #0a5a4a;
+            transform: translateY(-2px);
+        }
+
+        /* Results */
+        .quiz-results {
+            text-align: center;
+            padding: 1rem 0 0.5rem;
+        }
+
+        .results-label {
+            font-family: 'TheSeasons', serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-bar-track {
+            height: 16px;
+            background-color: #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .results-bar-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #2a7a2a;
+            border-radius: 8px;
+            transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .results-percent {
+            font-family: 'TheSeasons', serif;
+            font-size: 3rem;
+            color: #1a1a1a;
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+
+        .results-score-text {
+            font-family: 'GlacialIndifference', sans-serif;
+            font-size: 1rem;
+            color: #444;
+            margin-bottom: 0.4rem;
+        }
+
+        .results-msg {
+            font-family: 'GlacialIndifference', sans-serif;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #2a7a2a;
+            margin-bottom: 1.75rem;
+        }
+
+        .results-msg.fail { color: #c0392b; }
+
+        .quiz-reset-btn {
+            font-family: 'TheSeasons', serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            background-color: var(--primary-color);
+            color: #f1f7f9;
+            border: none;
+            padding: 0.8rem 2.5rem;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .quiz-reset-btn:hover {
+            background-color: #0a5a4a;
+            transform: translateY(-2px);
+        }
+
+        /* Lessons dropdown */
+        .nav-dropdown-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-dropdown {
+            position: absolute;
+            top: calc(100% + 16px);
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0d1408;
+            border: 1px solid #f1f7f926;
+            min-width: 260px;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-50%) translateY(-8px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 1003;
+        }
+
+        .nav-dropdown.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nav-dropdown-wrapper.nav-light .nav-dropdown {
+            background-color: #c3d8b4;
+            border-color: #06383133;
+        }
+
+        .dropdown-item {
+            background: none;
+            border: none;
+            border-bottom: 1px solid #f1f7f914;
+            padding: 0.85rem 1.5rem;
+            text-align: left;
+            font-family: 'TheSeasons', serif;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            color: #f1f7f9;
+            cursor: pointer;
+            transition: background-color 0.2s ease, padding-left 0.2s ease;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f1f7f914;
+            padding-left: 2rem;
+        }
+
+        .nav-dropdown-wrapper.nav-light .dropdown-item {
+            color: #063831;
+            border-bottom-color: #06383114;
+        }
+
+        .nav-dropdown-wrapper.nav-light .dropdown-item:hover {
+            background-color: #06383114;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Single shared nav, always on top -->
+    <header class="shared-header">
+        <nav class="nav-buttons" id="shared-nav">
+            <button class="nav-btn active" id="home-btn">Home</button>
+            <div class="nav-dropdown-wrapper">
+                <button class="nav-btn" id="lessons-btn">Lessons</button>
+                <div class="nav-dropdown" id="nav-dropdown">
+                    <button class="dropdown-item" data-section="section-1">I — Networking Components</button>
+                    <button class="dropdown-item" data-section="section-2">II — End & Intermediary Devices</button>
+                    <button class="dropdown-item" data-section="section-3">III — Network Media</button>
+                </div>
+            </div>
+            <button class="nav-btn" id="quiz-btn" style="pointer-events: auto;">Quiz</button>
+            <div class="moving-underline"></div>
+        </nav>
+    </header>
+
+    <!-- Light page overlay -->
+    <div class="light-page" id="light-page">
+        <div class="light-page-content">
+            <div class="light-page-hero">
+                <div class="content-left">
+                    <div class="hero-heading">What are<br><div class="separator-line"></div><em>you</em> <strong>curious</strong><div class="separator-line"></div>about?<div class="separator-line"></div></div>
+                    <div class="description-bar">
+                        <p><strong>Packet</strong> is an education website that aims to provide students with information about networking</p>
+                    </div>
+                </div>
+                <div class="content-right">
+                    <img src="Pictures/outOfOffice.png" alt="Retro Monitor">
+                </div>
+            </div>
+
+            <!-- ── Lessons Content ── -->
+            <div class="lessons-content">
+
+                <!-- Section I -->
+                <div class="lesson-section" id="section-1">
+                    <p class="lesson-section-number">Section I</p>
+                    <h2 class="lesson-section-title">Networking Components</h2>
+                    <hr class="lesson-divider">
+                    <p class="lesson-body">
+                        Network components are the essential hardware and software elements that enable devices to connect, communicate, and share resources.
+                    </p>
+
+                    <h3 class="lesson-subsection-title">Parts of a Network Component</h3>
+                    <ul class="lesson-list">
+                        <li><strong>Hosts</strong> — computers that are connected to a network and participate directly in network communication.</li>
+                        <li><strong>Servers</strong> — computers with software that allows them to provide information to other end devices on the network.</li>
+                        <li><strong>Clients</strong> — have software for requesting and displaying information obtained from the server.</li>
+                        <li><strong>Internet Protocol (IP) Address</strong> — identifies the host and the network to which the host is attached.</li>
+                    </ul>
+
+                    <h3 class="lesson-subsection-title">Types of Server Software</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <div class="card-icon">✉</div>
+                            <div class="card-title">Email Server</div>
+                            <div class="card-body">Clients use mail client software to access email on the server.</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">🌐</div>
+                            <div class="card-title">Web Server</div>
+                            <div class="card-body">Clients use browser software to access web pages on the server.</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">🗂</div>
+                            <div class="card-title">File Server</div>
+                            <div class="card-body">Stores corporate and user files in a central location. Client devices access these files with client software.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section II -->
+                <div class="lesson-section" id="section-2">
+                    <p class="lesson-section-number">Section II</p>
+                    <h2 class="lesson-section-title">End & Intermediary Devices</h2>
+                    <hr class="lesson-divider">
+
+                    <div class="two-col">
+                        <div class="highlight-box">
+                            <strong>End Devices</strong> are the source or destination of a message transmitted over the network. Each end device on a network has an address that identifies the destination end device and specifies where to deliver the message.
+                        </div>
+                        <div class="highlight-box">
+                            <strong>Intermediary Devices</strong> connect individual end devices to the network. They connect multiple individual networks to form an internetwork and ensure that data flows across the network.
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0;">
+                        <div>
+                            <img src="Pictures/PC.png" alt="End Device" class="lesson-section-image" style="margin: 0;">
+                            <p style="text-align: center; font-family: 'TheSeasons', serif; font-size: 0.85rem; letter-spacing: 2px; opacity: 0.6; margin-top: 0.75rem;">End Device</p>
+                        </div>
+                        <div>
+                            <img src="Pictures/InterDevice.jpg" alt="Intermediary Device" class="lesson-section-image" style="margin: 0;">
+                            <p style="text-align: center; font-family: 'TheSeasons', serif; font-size: 0.85rem; letter-spacing: 2px; opacity: 0.6; margin-top: 0.75rem;">Intermediary Device</p>
+                        </div>
+                    </div>
+
+                    <h3 class="lesson-subsection-title">How Intermediary Devices Work</h3>
+                    <ul class="lesson-list">
+                        <li>Connect multiple individual networks to form an internetwork.</li>
+                        <li>Provide connectivity and ensure that data flows across the network.</li>
+                        <li>Use the destination end device address and information about network interconnections to determine the path that messages should take through the network.</li>
+                    </ul>
+                </div>
+
+                <!-- Section III -->
+                <div class="lesson-section" id="section-3">
+                    <p class="lesson-section-number">Section III</p>
+                    <h2 class="lesson-section-title">Network Media</h2>
+                    <hr class="lesson-divider">
+                    <p class="lesson-body">
+                        Communication is transmitted across a network through media. The media provides the channel through which the message travels from source to destination.
+                    </p>
+
+                    <h3 class="lesson-subsection-title">Types of Media</h3>
+                    <div class="media-grid">
+                        <div class="media-card">
+                            <img src="Pictures/metalWire.jpg" alt="Metal wires within cables" class="media-card-img">
+                            <div class="media-card-title">Metal Wires within Cables</div>
+                            <div class="media-card-body">Data is encoded into electrical impulses that travel through copper wiring.</div>
+                        </div>
+                        <div class="media-card">
+                            <img src="Pictures/fiberOptic.jpg" alt="Fiber-optic cable" class="media-card-img">
+                            <div class="media-card-title">Fiber-Optic Cable</div>
+                            <div class="media-card-body">Glass or plastic fibers within cables. Data is encoded into pulses of light for high-speed transmission.</div>
+                        </div>
+                        <div class="media-card">
+                            <img src="Pictures/wireless.jpg" alt="Wireless transmission" class="media-card-img">
+                            <div class="media-card-title">Wireless Transmission</div>
+                            <div class="media-card-body">Data is encoded by modulating specific frequencies of electromagnetic waves through the air.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us page -->
+    <main class="hero-section"> 
+        <h1 class="title">Packet</h1>
+        <p class="description">
+            A student-facilitated educational platform that provides students<br> 
+            with the necessary knowledge about the basics of networking.
+        </p>
+    </main>
+
+    <section class="about-section"> <!--This section focuses on the team's personal information-->
+        <div class="about-image-wrapper">
+            <img src="Pictures/BG.gif" alt="About Us" class="about-image">
+            <h2 class="about-title">ABOUT US</h2>
+        </div>
+    
+        <hr class="separator">
+            <p class="AboutUsDescription">The website is made by students from the University of San Carlos - <br>Talamban Campus
+            and this project aims to fulfill the requirements <br>for the course CIS - 1202
+            Web Development.
+            
+            <br><br>The group is passioante with the idea of web development, where<br>
+            usability meets aesthetics, the group focuses on providing a platform<br>
+            that engages students to learn, interact, and enjoy the elements of<br>
+            networking, at the same time aiming to inspire and motivate students<br>
+            that real learning comes, when fun is involved.
+
+            </p>
+        <hr class="Separator">
+        <p class="team-subtitle">Meet The Professional Team</p>
+    </section>
+
+    <section class="team-section">
+        <div class="team-container">
+            <div class="team-card">
+                <img src="Pictures/Cauguiran.jpg" alt="Adrian">
+                <div class="info-overlay">
+                    <h3>Adrian Zander Cauguiran</h3>
+                    <p>BSCS-1 | HTML Structure Manager</p>
+                    <div class="social-links">
+                        <div class="social-icon fb" title="https://www.facebook.com/adrian.cauguiran.39" data-copy="https://www.facebook.com/adrian.cauguiran.39">
+                            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </div>
+                        <div class="social-icon mail" title="31200126@usc.edu.ph" data-copy="31200126@usc.edu.ph">
+                            <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg>
+                        </div>
+                    </div>
+                    <span class="copy-status">Link Copied!</span>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="Pictures/Esplanada.JPG" alt="Caleb">
+                <div class="info-overlay">
+                    <h3>Caleb Kyle Esplanada</h3>
+                    <p>BSCS-1 | Research and Designs Manager</p>
+                    <div class="social-links">
+                        <div class="social-icon fb" title="https://www.facebook.com/sssss.ClbSplnda18" data-copy="https://www.facebook.com/sssss.ClbSplnda18">
+                            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </div>
+                        <div class="social-icon mail" title="11300448@usc.edu.ph" data-copy="11300448@usc.edu.ph">
+                            <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg>
+                        </div>
+                    </div>
+                    <span class="copy-status">Link Copied!</span>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="Pictures/Perez.JPG" alt="Ulyxis">
+                <div class="info-overlay">
+                    <h3>Ulyxis Dave Perez</h3>
+                    <p>BSCS-1 | Research and Designs Manager</p>
+                    <div class="social-links">
+                        <div class="social-icon fb" title="https://www.facebook.com/ulyxisdave" data-copy="https://www.facebook.com/ulyxisdave">
+                            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </div>
+                        <div class="social-icon mail" title="07503411@usc.edu.ph" data-copy="07503411@usc.edu.ph">
+                            <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg>
+                        </div>
+                    </div>
+                    <span class="copy-status">Link Copied!</span>
+                </div>
+            </div>
+            <div class="team-card active">
+                <img src="Pictures/Shawn.jpeg" alt="Shawn">
+                <div class="info-overlay">
+                    <h3>Shawn Benedict Sabas</h3>
+                    <p>BSCS-1 | Designs Manager</p>
+                    <div class="social-links">
+                        <div class="social-icon fb" title="https://www.facebook.com/shawn.sabas" data-copy="https://facebook.com/shawn.sabas">
+                            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </div>
+                        <div class="social-icon mail" title="19010066@usc.edu.ph" data-copy="19010066@usc.edu.ph">
+                            <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg>
+                        </div>
+                    </div>
+                    <span class="copy-status">Link Copied!</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Modal -->
+    <div class="quiz-backdrop" id="quiz-backdrop"></div>
+    <div class="quiz-modal" id="quiz-modal">
+
+        <div class="quiz-modal-header">
+            <span class="quiz-modal-title">Network Components Quiz</span>
+            <button class="quiz-close-btn" id="quiz-close-btn">✕</button>
+        </div>
+
+        <div id="quiz-container">
+
+            <div class="quiz-question-block" data-q="1" data-correct="b">
+                <div class="quiz-q-label"><strong>Question 1</strong>: Which component is specifically defined as a computer equipped with software that allows it to provide information to other devices on the network?</div>
+                <div class="quiz-choices">
+                    <label class="quiz-choice"><input type="radio" name="q1" value="a"> A. Client</label>
+                    <label class="quiz-choice"><input type="radio" name="q1" value="b"> B. Server</label>
+                    <label class="quiz-choice"><input type="radio" name="q1" value="c"> C. Intermediary Device</label>
+                    <label class="quiz-choice"><input type="radio" name="q1" value="d"> D. Network Media</label>
+                </div>
+            </div>
+
+            <div class="quiz-question-block" data-q="2" data-correct="a">
+                <div class="quiz-q-label"><strong>Question 2</strong>: In a file server setup, what is the primary role of the client software?</div>
+                <div class="quiz-choices">
+                    <label class="quiz-choice"><input type="radio" name="q2" value="a"> A. To store corporate and user files in a central location</label>
+                    <label class="quiz-choice"><input type="radio" name="q2" value="b"> B. To determine the path messages should take through the network</label>
+                    <label class="quiz-choice"><input type="radio" name="q2" value="c"> C. To encode data into electrical impulses</label>
+                    <label class="quiz-choice"><input type="radio" name="q2" value="d"> D. To access and display information obtained from the server</label>
+                </div>
+            </div>
+
+            <div class="quiz-question-block" data-q="3" data-correct="a">
+                <div class="quiz-q-label"><strong>Question 3</strong>: What is the specific function of an Internet Protocol (IP) address in a network?</div>
+                <div class="quiz-choices">
+                    <label class="quiz-choice"><input type="radio" name="q3" value="a"> A. It identifies the host and the network to which the host is attached to</label>
+                    <label class="quiz-choice"><input type="radio" name="q3" value="b"> B. It acts as the source or destination of a message</label>
+                    <label class="quiz-choice"><input type="radio" name="q3" value="c"> C. It modulates the frequencies of electromagnetic waves</label>
+                    <label class="quiz-choice"><input type="radio" name="q3" value="d"> D. It provides the physical channel for message travel</label>
+                </div>
+            </div>
+
+            <div class="quiz-question-block" data-q="4" data-correct="d">
+                <div class="quiz-q-label"><strong>Question 4</strong>: Which of the following is considered an 'End Device' based on its role in communication?</div>
+                <div class="quiz-choices">
+                    <label class="quiz-choice"><input type="radio" name="q4" value="a"> A. Software that allows a browser to access web pages</label>
+                    <label class="quiz-choice"><input type="radio" name="q4" value="b"> B. The glass or plastic fiber that carries light pulses</label>
+                    <label class="quiz-choice"><input type="radio" name="q4" value="c"> C. A device that provides connectivity between multiple networks</label>
+                    <label class="quiz-choice"><input type="radio" name="q4" value="d"> D. The source or destination of a message</label>
+                </div>
+            </div>
+
+            <div class="quiz-question-block" data-q="5" data-correct="d">
+                <div class="quiz-q-label"><strong>Question 5</strong>: What is a primary responsibility of Intermediary Devices?</div>
+                <div class="quiz-choices">
+                    <label class="quiz-choice"><input type="radio" name="q5" value="a"> A. Provide connectivity and ensure that data flows across the network</label>
+                    <label class="quiz-choice"><input type="radio" name="q5" value="b"> B. Interfacing between the human network and the underlying communication infrastructure by encoding data into signals for transmission across various media</label>
+                    <label class="quiz-choice"><input type="radio" name="q5" value="c"> C. Connect multiple individual networks to form an internetwork</label>
+                    <label class="quiz-choice"><input type="radio" name="q5" value="d"> D. Both A &amp; C</label>
+                </div>
+            </div>
+
+            <div class="quiz-question-block" data-q="6" data-correct="c">
+                <div class="quiz-q-label"><strong>Question 6</strong>: Data encoded into pulses of light is a characteristic of which type of network media?</div>
+                <div class="quiz-choices">
+                    <label class="quiz-choice"><input type="radio" name="q6" value="a"> A. Metal wires within cables</label>
+                    <label class="quiz-choice"><input type="radio" name="q6" value="b"> B. Intermediary cabling</label>
+                    <label class="quiz-choice"><input type="radio" name="q6" value="c"> C. Fiber-optic cable</label>
+                    <label class="quiz-choice"><input type="radio" name="q6" value="d"> D. Wireless transmission</label>
+                </div>
+            </div>
+
+            <div class="quiz-question-block" data-q="7" data-correct="b">
+                <div class="quiz-q-label"><strong>Question 7</strong>: How do intermediary devices determine the path that a message should take?</div>
+                <div class="quiz-choices">
+                    <label class="quiz-choice"><input type="radio" name="q7" value="a"> A. By using client software to request path information from a server</label>
+                    <label class="quiz-choice"><input type="radio" name="q7" value="b"> B. By using the destination address and information about network interconnections</label>
+                    <label class="quiz-choice"><input type="radio" name="q7" value="c"> C. By checking the source address of the message only</label>
+                    <label class="quiz-choice"><input type="radio" name="q7" value="d"> D. By modulating specific frequencies of electromagnetic waves</label>
+                </div>
+            </div>
+
+            <div class="quiz-question-block" data-q="8" data-correct="b">
+                <div class="quiz-q-label"><strong>Question 8</strong>: Which of the following best describes the physical layer interaction within a wireless network environment?</div>
+                <div class="quiz-choices">
+                    <label class="quiz-choice"><input type="radio" name="q8" value="a"> A. It utilizes the same pulse-of-light encoding used in fiber-optics but transmits them through the air.</label>
+                    <label class="quiz-choice"><input type="radio" name="q8" value="b"> B. It encodes data into electromagnetic waves, providing a channel that functions without the need for physical conductors.</label>
+                    <label class="quiz-choice"><input type="radio" name="q8" value="c"> C. It acts as an intermediary device by modulating the frequency of electromagnetic waves.</label>
+                    <label class="quiz-choice"><input type="radio" name="q8" value="d"> D. It bypasses the need for client software because the data is encoded directly into the host computer.</label>
+                </div>
+            </div>
+
+            <div class="quiz-question-block" data-q="9" data-correct="c">
+                <div class="quiz-q-label"><strong>Question 9</strong>: A user is downloading a file from a central repository. Which statement accurately describes the software interaction occurring on the user's device?</div>
+                <div class="quiz-choices">
+                    <label class="quiz-choice"><input type="radio" name="q9" value="a"> A. The device is acting as an intermediary to route the file to its destination.</label>
+                    <label class="quiz-choice"><input type="radio" name="q9" value="b"> B. The device is using web server software to encode the file into pulses of light.</label>
+                    <label class="quiz-choice"><input type="radio" name="q9" value="c"> C. The device is utilizing client software to request and display the information.</label>
+                    <label class="quiz-choice"><input type="radio" name="q9" value="d"> D. The device is running file server software to facilitate the transfer.</label>
+                </div>
+            </div>
+
+            <div class="quiz-question-block" data-q="10" data-correct="d">
+                <div class="quiz-q-label"><strong>Question 10</strong>: What distinguishes Hosts from Intermediary Devices in the context of network participation?</div>
+                <div class="quiz-choices">
+                    <label class="quiz-choice"><input type="radio" name="q10" value="a"> A. Hosts are always servers, while intermediary devices are always clients</label>
+                    <label class="quiz-choice"><input type="radio" name="q10" value="b"> B. Hosts only use fiber-optics, while intermediary devices use metal wires</label>
+                    <label class="quiz-choice"><input type="radio" name="q10" value="c"> C. Hosts provide the channel, while intermediary devices provide the data</label>
+                    <label class="quiz-choice"><input type="radio" name="q10" value="d"> D. Hosts participate directly in communication, while intermediary devices facilitate the connection</label>
+                </div>
+            </div>
+
+            <div class="quiz-submit-row">
+                <button class="quiz-submit-btn" id="quiz-submit-btn">Submit Quiz</button>
+            </div>
+
+        </div><!-- end #quiz-container -->
+
+        <!-- Results Screen -->
+        <div class="quiz-results" id="quiz-results" style="display:none;">
+            <p class="results-label">Your Score</p>
+            <div class="results-bar-track">
+                <div class="results-bar-fill" id="results-bar-fill"></div>
+            </div>
+            <div class="results-percent" id="results-percent">0%</div>
+            <p class="results-score-text" id="results-score-text"></p>
+            <p class="results-msg" id="results-msg"></p>
+            <button class="quiz-reset-btn" id="quiz-reset-btn">Reset</button>
+        </div>
+
+    </div><!-- end .quiz-modal -->
+
+<script>
+    // Team card interactions
+    const cards = document.querySelectorAll('.team-card');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            cards.forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+        });
+        card.addEventListener('click', () => {
+            cards.forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+        });
+    });
+
+    // Clipboard Logic
+    document.querySelectorAll('.social-icon').forEach(icon => {
+        icon.addEventListener('click', (e) => {
+            e.stopPropagation(); // Prevents card interactions from interfering
+        
+            const textToCopy = icon.getAttribute('data-copy');
+            const statusLabel = icon.closest('.info-overlay').querySelector('.copy-status');
+
+            // Execute Copy
+            navigator.clipboard.writeText(textToCopy).then(() => {
+            // Visual feedback
+                statusLabel.classList.add('visible');
+                setTimeout(() => {
+                    statusLabel.classList.remove('visible');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        });
+    });
+
+    const lightPage = document.getElementById('light-page');
+    const sharedNav = document.getElementById('shared-nav');
+    const sharedHeader = document.querySelector('.shared-header');
+    const lessonsBtn = document.getElementById('lessons-btn');
+    const homeBtn = document.getElementById('home-btn');
+    const underline = sharedNav ? sharedNav.querySelector('.moving-underline') : null;
+
+    if (sharedNav && underline && lessonsBtn && homeBtn && lightPage) {
+
+    function getCenter(el) {
+        const rect = el.getBoundingClientRect();
+        return {
+            x: Math.round(rect.left + rect.width / 2),
+            y: Math.round(rect.top + rect.height / 2)
+        };
+    }
+
+    function moveUnderlineTo(btn) {
+        const navRect = sharedNav.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        underline.style.left = (btnRect.left - navRect.left) + 'px';
+        underline.style.width = btnRect.width + 'px';
+    }
+
+    // Move underline on hover
+    sharedNav.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('mouseenter', () => moveUnderlineTo(btn));
+    });
+
+    // On mouseleave, return to active button
+    sharedNav.addEventListener('mouseleave', () => {
+        moveUnderlineTo(isLight ? lessonsBtn : homeBtn);
+    });
+
+    let isLight = false;
+
+    // Set initial underline position after font are ready
+    document.fonts.ready.then(() => moveUnderlineTo(homeBtn));
+
+    // Dropdown
+    const dropdown = document.getElementById('nav-dropdown');
+    const dropdownWrapper = lessonsBtn.closest('.nav-dropdown-wrapper') || lessonsBtn.parentElement;
+
+    // Open: circle expands nav smoothly goes light underline goes to Lessons and toggle dropdown
+    lessonsBtn.addEventListener('click', () => {
+        dropdown.classList.toggle('open');
+        if (isLight) return;
+        isLight = true;
+
+        const { x, y } = getCenter(lessonsBtn);
+        const maxDim = Math.hypot(window.innerWidth, window.innerHeight) * 2;
+
+        lightPage.style.transition = 'none';
+        lightPage.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+        lightPage.style.visibility = 'visible';
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                lightPage.style.transition = 'clip-path 900ms ease-in-out';
+                lightPage.style.clipPath = `circle(${maxDim}px at ${x}px ${y}px)`;
+                sharedNav.classList.add('nav-light');
+                sharedHeader.classList.add('nav-light-bg');
+                moveUnderlineTo(lessonsBtn);
+            });
+        });
+    });
+
+    // Close: circle collapses, nav smoothly goes dark, underline goes to Home
+    homeBtn.addEventListener('click', () => {
+        if (!isLight) return;
+        isLight = false;
+
+        const { x, y } = getCenter(homeBtn);
+        const maxDim = Math.hypot(window.innerWidth, window.innerHeight) * 2;
+
+        lightPage.style.transition = 'none';
+        lightPage.style.clipPath = `circle(${maxDim}px at ${x}px ${y}px)`;
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                lightPage.style.transition = 'clip-path 900ms ease-in-out';
+                lightPage.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+                sharedNav.classList.remove('nav-light');
+                sharedHeader.classList.remove('nav-light-bg');
+                moveUnderlineTo(homeBtn);
+            });
+        });
+
+        setTimeout(() => {
+            lightPage.style.visibility = 'hidden';
+        }, 900);
+    });
+
+    // Show border while scrolling
+    let scrollTimer;
+    function onScroll() {
+        sharedHeader.classList.add('scrolling');
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => { sharedHeader.classList.remove('scrolling'); }, 600);
+    }
+    window.addEventListener('scroll', onScroll);
+    lightPage.addEventListener('scroll', onScroll);
+
+    document.addEventListener('click', (e) => {
+        if (!dropdownWrapper.contains(e.target)) dropdown.classList.remove('open');
+    });
+
+    // Sync dropdown theme
+    const observer = new MutationObserver(() => {
+        if (sharedNav.classList.contains('nav-light')) dropdownWrapper.classList.add('nav-light');
+        else dropdownWrapper.classList.remove('nav-light');
+    });
+    observer.observe(sharedNav, { attributes: true, attributeFilter: ['class'] });
+
+    // Smooth scroll to section
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const sectionId = item.getAttribute('data-section');
+            const target = document.getElementById(sectionId);
+            dropdown.classList.remove('open');
+
+            function scrollToTarget() {
+                const navHeight = sharedHeader.offsetHeight;
+                lightPage.scrollTo({ top: target.offsetTop - navHeight - 32, behavior: 'smooth' });
+            }
+
+            if (!isLight) {
+                // open lessons page directly without re-triggering dropdown toggle
+                isLight = true;
+                const { x, y } = getCenter(lessonsBtn);
+                const maxDim = Math.hypot(window.innerWidth, window.innerHeight) * 2;
+                lightPage.style.transition = 'none';
+                lightPage.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+                lightPage.style.visibility = 'visible';
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    lightPage.style.transition = 'clip-path 900ms ease-in-out';
+                    lightPage.style.clipPath = `circle(${maxDim}px at ${x}px ${y}px)`;
+                    sharedNav.classList.add('nav-light');
+                    sharedHeader.classList.add('nav-light-bg');
+                    moveUnderlineTo(lessonsBtn);
+                }));
+                setTimeout(scrollToTarget, 950);
+            } else {
+                scrollToTarget();
+            }
+        });
+    });
+
+    } // end if nav elements exist
+
+    // -- Quiz --
+    const quizBtn = document.getElementById('quiz-btn');
+    const quizBackdrop = document.getElementById('quiz-backdrop');
+    const quizModal = document.getElementById('quiz-modal');
+    const quizCloseBtn = document.getElementById('quiz-close-btn');
+    const quizContainer = document.getElementById('quiz-container');
+    const quizResults = document.getElementById('quiz-results');
+    const resultsBarFill = document.getElementById('results-bar-fill');
+    const resultsPercent = document.getElementById('results-percent');
+    const resultsScoreText = document.getElementById('results-score-text');
+    const resultsMsg = document.getElementById('results-msg');
+
+    function openQuiz() {
+        quizBackdrop.classList.add('open');
+        quizModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeQuiz() {
+        quizBackdrop.classList.remove('open');
+        quizModal.classList.remove('open');
+        document.body.style.overflow = '';
+        resetQuiz();
+    }
+
+    function resetQuiz() {
+        document.querySelectorAll('.quiz-question-block input[type="radio"]').forEach(i => i.checked = false);
+        quizContainer.style.display = '';
+        quizResults.style.display = 'none';
+        resultsBarFill.style.width = '0%';
+        resultsBarFill.style.backgroundColor = '#2a7a2a';
+        quizModal.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    quizBtn.addEventListener('click', openQuiz);
+    quizCloseBtn.addEventListener('click', closeQuiz);
+    quizBackdrop.addEventListener('click', closeQuiz);
+
+    document.getElementById('quiz-submit-btn').addEventListener('click', () => {
+        let score = 0;
+        document.querySelectorAll('.quiz-question-block').forEach(block => {
+            const q = block.getAttribute('data-q');
+            const correct = block.getAttribute('data-correct');
+            const selected = block.querySelector(`input[name="q${q}"]:checked`);
+            if (selected && selected.value === correct) score++;
+        });
+
+        quizContainer.style.display = 'none';
+        quizResults.style.display = 'block';
+        quizModal.scrollTo({ top: 0, behavior: 'smooth' });
+
+        const pct = Math.round((score / 10) * 100);
+        resultsBarFill.style.width = '0%';
+        resultsPercent.textContent = '0%';
+
+        setTimeout(() => {
+            resultsBarFill.style.width = pct + '%';
+            let current = 0;
+            const interval = setInterval(() => {
+                current = Math.min(current + Math.ceil(pct / 60), pct);
+                resultsPercent.textContent = current + '%';
+                if (current >= pct) clearInterval(interval);
+            }, 20);
+        }, 200);
+
+        resultsScoreText.innerHTML = `You scored <strong>${score} out of 10</strong>.`;
+        if (pct >= 70) {
+            resultsMsg.textContent = 'Congratulations, you have passed the quiz!';
+            resultsMsg.classList.remove('fail');
+            resultsBarFill.style.backgroundColor = '#2a7a2a';
+        } else {
+            resultsMsg.textContent = 'You did not pass. Review the material and try again.';
+            resultsMsg.classList.add('fail');
+            resultsBarFill.style.backgroundColor = '#c0392b';
+        }
+    });
+
+    document.getElementById('quiz-reset-btn').addEventListener('click', resetQuiz);
+</script>
+</body>
+</html>
