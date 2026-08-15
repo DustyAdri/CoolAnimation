@@ -1,0 +1,1 @@
+A front-end web project featuring a sleek, dark-themed "About Us" page built with HTML and CSS. Includes smooth UI interactions such as a gliding navigation underline, an expanding team card accordion, and hover-triggered blur and glow effects all crafted with custom fonts and a minimal dark green aesthetic.
